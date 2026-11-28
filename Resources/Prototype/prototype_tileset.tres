@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://c6rrrharrspyp" path="res://Resources/Prototype/Orange/texture_13.png" id="1_orange"]
 [ext_resource type="Texture2D" uid="uid://duvhd5mafxeqj" path="res://Resources/Prototype/Light/texture_02.png" id="2_light"]
 [ext_resource type="Texture2D" uid="uid://kviupn54vvse" path="res://Resources/Prototype/Green/texture_02.png" id="3_green"]
+[ext_resource type="Texture2D" uid="uid://7f6qrenw0dih" path="res://Resources/Images/testtile.png" id="4_656ag"]
 
 [sub_resource type="TileSetAtlasSource" id="OrangeSolid"]
 texture = ExtResource("1_orange")
@@ -21,9 +22,70 @@ texture = ExtResource("3_green")
 texture_region_size = Vector2i(128, 128)
 0:0/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wmp75"]
+texture = ExtResource("4_656ag")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+6:5/0 = 0
+7:5/0 = 0
+0:6/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+6:6/0 = 0
+7:6/0 = 0
+
 [resource]
 tile_size = Vector2i(128, 128)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("OrangeSolid")
 sources/1 = SubResource("LightSolid")
 sources/2 = SubResource("GreenDecoration")
+sources/3 = SubResource("TileSetAtlasSource_wmp75")
