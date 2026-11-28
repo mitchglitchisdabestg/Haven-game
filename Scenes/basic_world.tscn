@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://dnjc7jbpfdh2a"]
 
 [ext_resource type="Texture2D" uid="uid://b4xs3ned11l6y" path="res://Resources/Images/factory.png" id="1_7d3xn"]
-[ext_resource type="Texture2D" uid="uid://bu330wxhlr0p2" path="res://Resources/Prototype/Orange/texture_02.png" id="1_cw8j7"]
 [ext_resource type="Script" uid="uid://cakmxkyxldpq6" path="res://Scripts/basic_world.gd" id="1_e14uv"]
 [ext_resource type="PackedScene" uid="uid://s5knk7obedau" path="res://Scenes/player.tscn" id="2_rqcs4"]
+[ext_resource type="Texture2D" uid="uid://868h3inhpqs" path="res://Resources/Prototype/Dark/texture_07.png" id="3_7d3xn"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_rqcs4"]
 
@@ -26,7 +26,7 @@ shape = SubResource("WorldBoundaryShape2D_rqcs4")
 texture_repeat = 2
 position = Vector2(0, 17)
 scale = Vector2(1, 0.095)
-texture = ExtResource("1_cw8j7")
+texture = ExtResource("3_7d3xn")
 region_enabled = true
 region_rect = Rect2(-56575.324, 0, 94397.91, 338.90234)
 
