@@ -5,23 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://kviupn54vvse" path="res://Resources/Prototype/Green/texture_02.png" id="3_green"]
 [ext_resource type="Texture2D" uid="uid://7f6qrenw0dih" path="res://Resources/Images/testtile.png" id="4_656ag"]
 
-[sub_resource type="TileSetAtlasSource" id="OrangeSolid"]
-texture = ExtResource("1_orange")
-texture_region_size = Vector2i(128, 128)
-0:0/0 = 0
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
-
-[sub_resource type="TileSetAtlasSource" id="LightSolid"]
-texture = ExtResource("2_light")
-texture_region_size = Vector2i(128, 128)
-0:0/0 = 0
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
-
-[sub_resource type="TileSetAtlasSource" id="GreenDecoration"]
-texture = ExtResource("3_green")
-texture_region_size = Vector2i(128, 128)
-0:0/0 = 0
-
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wmp75"]
 texture = ExtResource("4_656ag")
 texture_region_size = Vector2i(128, 128)
@@ -82,10 +65,27 @@ texture_region_size = Vector2i(128, 128)
 6:6/0 = 0
 7:6/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="LightSolid"]
+texture = ExtResource("2_light")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+
+[sub_resource type="TileSetAtlasSource" id="GreenDecoration"]
+texture = ExtResource("3_green")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="OrangeSolid"]
+texture = ExtResource("1_orange")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+
 [resource]
 tile_size = Vector2i(128, 128)
 physics_layer_0/collision_layer = 1
-sources/0 = SubResource("OrangeSolid")
 sources/1 = SubResource("LightSolid")
 sources/2 = SubResource("GreenDecoration")
-sources/3 = SubResource("TileSetAtlasSource_wmp75")
+sources/4 = SubResource("OrangeSolid")
+sources/0 = SubResource("TileSetAtlasSource_wmp75")
