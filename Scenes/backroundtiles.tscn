@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://ds60f8cfpbg2a"]
+
+[ext_resource type="TileSet" uid="uid://rdykhkasy671" path="res://Resources/Prototype/prototype_tileset.tres" id="1_svx31"]
+
+[node name="Terrain" type="TileMapLayer" unique_id=1786692444]
+tile_set = ExtResource("1_svx31")
+collision_visibility_mode = 1
