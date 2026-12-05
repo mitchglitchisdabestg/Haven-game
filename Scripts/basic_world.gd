@@ -9,7 +9,7 @@ const LEVEL_SCENE_PATHS := {
 	Level.TUTORIAL_PART_2: "res://Scenes/tutorialnew.tscn",
 	Level.EARTH: "res://Scenes/earth.tscn",
 	Level.CLOUDS: "res://Scenes/clouds.tscn",
-	Level.SPACE: "res://Scenes/basic_platforms.tscn"
+	Level.SPACE: "res://Scenes/space.tscn"
 }
 const REPLAY_GHOST_SCENE: PackedScene = preload("res://Scenes/replay_ghost.tscn")
 

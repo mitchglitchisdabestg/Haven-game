@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dnjar4ma46e2h"]
+
+[ext_resource type="PackedScene" uid="uid://cfjkmyin42ple" path="res://Scenes/moving_platform.tscn" id="1_0ll74"]
+
+[node name="space" type="Node2D" unique_id=133829571]
+
+[node name="moving_platform" parent="." unique_id=496300117 instance=ExtResource("1_0ll74")]
+position = Vector2(165, -164)
+movement_speed = 27.0
+rotate_sprite_continuously = true
+
+[node name="moving_platform2" parent="." unique_id=1470017356 instance=ExtResource("1_0ll74")]
+position = Vector2(-185, -275)
+movement_speed = 27.0
+rotate_sprite_continuously = true
+
+[node name="moving_platform3" parent="." unique_id=1719412439 instance=ExtResource("1_0ll74")]
+position = Vector2(127, -504)
+movement_speed = 27.0
+rotate_sprite_continuously = true
+
+[node name="moving_platform4" parent="." unique_id=2090749837 instance=ExtResource("1_0ll74")]
+position = Vector2(-315, -592)
+movement_speed = 27.0
+rotate_sprite_continuously = true
