@@ -163,16 +163,18 @@ metadata/_edit_use_anchors_ = true
 [node name="RichTextLabel32" type="RichTextLabel" parent="." unique_id=497244696]
 z_index = 1
 offset_left = 9353.0
-offset_top = -2909.0
+offset_top = -2937.0
 offset_right = 10053.0
-offset_bottom = -2759.0
+offset_bottom = -2768.0
 theme_override_fonts/normal_font = ExtResource("3_itw2k")
 theme_override_font_sizes/normal_font_size = 30
 theme_override_font_sizes/bold_font_size = 35
 bbcode_enabled = true
 text = "you can do a charged wall jump.
-Hug a wall, Press [b]ctrl[/b], jump
-and then go to opposite ways."
+Hug a wall 
+ by holding the direction key of the wall
+Hold [b]S[/b] to charge, then jump & then move to the 
+ledge on the other side."
 fit_content = true
 autowrap_mode = 0
 metadata/_edit_use_anchors_ = true
