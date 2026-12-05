@@ -23,6 +23,7 @@ expand_mode = 3
 shape = SubResource("WorldBoundaryShape2D_rqcs4")
 
 [node name="world_boundary_texture" type="Sprite2D" parent="." unique_id=134581438]
+z_index = 1
 texture_repeat = 2
 position = Vector2(0, 17)
 scale = Vector2(1, 0.095)
@@ -31,4 +32,5 @@ region_enabled = true
 region_rect = Rect2(-56575.324, 0, 94397.91, 338.90234)
 
 [node name="player" parent="." unique_id=1185885422 instance=ExtResource("2_rqcs4")]
+z_index = 2
 position = Vector2(0, -248)
