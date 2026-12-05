@@ -69,15 +69,13 @@ func _ready() -> void:
 	add_child(level_instance)
 	_ignore_world_borders_for_wall_jumps(level_instance)
 	
-	var level_stream
+	var level_stream: AudioStream
 	match level_to_load:
 		0, 1: level_stream = preload("res://Resources/Sound/Music/Zorb acesend 1 (factory.mp3")
 		2, 3: level_stream = preload("res://Resources/Sound/Music/Zorb acesend 2(Sky).mp3")
 		4: level_stream = preload("res://Resources/Sound/Music/Zorb acesend 3(Space).mp3")
 	
-	Constants.song.stop()
-	Constants.song.stream = level_stream
-	Constants.song.play()
+	Constants.set_music_stream(level_stream)
 	
 	if ReplayManager.is_playback_active():
 		_start_replay_playback()

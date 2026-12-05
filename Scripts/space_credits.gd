@@ -3,6 +3,7 @@ extends Control
 const MAIN_MENU_SCENE_PATH := "res://Scenes/Main menu/main_menu.tscn"
 const LEVEL_SELECT_SCENE_PATH := "res://Scenes/Main menu/LevelSelect.tscn"
 const CREDITS_SCROLL_SPEED := 45.0
+const WIN_MUSIC_STREAM: AudioStream = preload("res://Resources/Sound/Music/Zorb acesend 4(Win music).mp3")
 
 enum PostCreditsAction { NONE, MAIN_MENU, LEVEL_SELECT, QUIT }
 
@@ -23,6 +24,7 @@ var _pending_action: PostCreditsAction = PostCreditsAction.NONE
 
 
 func _ready() -> void:
+	Constants.set_music_stream(WIN_MUSIC_STREAM)
 	_completion_stats = Constants.space_completion_stats.duplicate(true)
 	Constants.space_completion_stats.clear()
 	end_screen.modulate.a = 0.0

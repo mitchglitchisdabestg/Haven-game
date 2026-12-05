@@ -26,9 +26,9 @@ func _ready() -> void:
 	background_start_position = background.position
 	_show_main_menu()
 	
-	if OS.get_name() != "Web":
-		enable_audio_web.hide()
-		enable_audio_web.disabled = true
+	var is_web_platform := OS.has_feature("web")
+	enable_audio_web.visible = is_web_platform
+	enable_audio_web.disabled = not is_web_platform
 		
 	
 func _input(event: InputEvent) -> void:
@@ -142,7 +142,11 @@ func _on_credits_button_pressed() -> void:
 
 
 func _on_enable_audio_web_pressed() -> void:
-	if OS.get_name() == "Web": Constants.add_audio()
+	if not OS.has_feature("web"):
+		return
+	if Constants.add_audio():
+		enable_audio_web.hide()
+		enable_audio_web.disabled = true
 
 
 func _on_enable_audio_web_mouse_entered() -> void:

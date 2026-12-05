@@ -6,6 +6,7 @@ const COINS_SAVE_PATH := "user://save_data.cfg"
 const LEVEL_STATS_SAVE_PATH := "user://level_stats.cfg"
 const SAVE_DATA_PASSWORD := "HavenGameLocalSave_v1"
 const SKIN_RESOURCE_DIRECTORY := "res://Resources/Skins"
+const AUDIO_PLAYER_SCENE: PackedScene = preload("res://Scenes/Main menu/audio_stream_player.tscn")
 
 var deaths: int = 0
 var space_completion_stats: Dictionary = {}
@@ -34,15 +35,37 @@ func _ready() -> void:
 	load_skin_resources()
 	load_coins()
 	load_selected_skin()
-	if OS.get_name() != "Web": add_audio()
+	if not OS.has_feature("web"):
+		add_audio()
 
 var song: AudioStreamPlayer
 
-func add_audio() -> void:
+func add_audio() -> bool:
+	if is_instance_valid(song):
+		return true
+
 	SettingsManager.add_music_bus()
-	song = load("res://Scenes/Main menu/audio_stream_player.tscn").instantiate()
+	song = AUDIO_PLAYER_SCENE.instantiate() as AudioStreamPlayer
+	if song == null:
+		push_error("Could not instantiate the music audio player.")
+		return false
 	song.bus = "Music"
 	add_child(song)
+	return true
+
+
+func set_music_stream(stream: AudioStream) -> void:
+	if stream == null:
+		push_error("Cannot play a null music stream.")
+		return
+	if not is_instance_valid(song):
+		if not OS.has_feature("web"):
+			push_error("Cannot change the music stream because the audio player is missing.")
+		return
+
+	song.stop()
+	song.stream = stream
+	song.play()
 
 func save_coins() -> void:
 	var config := ConfigFile.new()

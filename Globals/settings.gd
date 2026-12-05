@@ -22,7 +22,7 @@ const VFX_DEFAULTS := {
 }
 const REPLAY_SETTING_DEFAULTS := {
 	"health_visible": true,
-	"debug_visible": true,
+	"debug_visible": false,
 	"controls_visible": true,
 	"camera_smoothing_enabled": true,
 	"camera_smoothing_speed": 4.2,
@@ -35,7 +35,7 @@ var master_volume: float = 100.0
 var music_volume: float = 100.0
 var sfx_volume: float = 100.0
 var sfx_pitch_scales_with_time_scale: bool = true
-var player_debug_ui_visible: bool = true
+var player_debug_ui_visible: bool = false
 var vfx_enabled: Dictionary = VFX_DEFAULTS.duplicate()
 var replay_settings: Dictionary = REPLAY_SETTING_DEFAULTS.duplicate()
 var _settings_data: Dictionary = {}

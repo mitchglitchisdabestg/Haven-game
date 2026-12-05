@@ -1,10 +1,10 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dfnod28fqukr5"]
 
-[ext_resource type="Script" path="res://Scripts/space_credits.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://Resources/Images/End screen.png" id="2_end_screen"]
-[ext_resource type="FontFile" path="res://Resources/Fonts/augiepixel.ttf" id="3_font"]
+[ext_resource type="Script" uid="uid://cpxuglmuvoidq" path="res://Scripts/space_credits.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://dykshawgr6qdm" path="res://Resources/Images/End screen.png" id="2_end_screen"]
+[ext_resource type="FontFile" uid="uid://diriyvfe5ptnq" path="res://Resources/Fonts/augiepixel.ttf" id="3_font"]
 
-[node name="SpaceCredits" type="Control"]
+[node name="SpaceCredits" type="Control" unique_id=736333473]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,7 +13,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=568602780]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,7 +22,8 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
-[node name="EndScreen" type="TextureRect" parent="."]
+[node name="EndScreen" type="TextureRect" parent="." unique_id=1680253850]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -30,11 +31,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_end_screen")
-expand_mode = 0
 stretch_mode = 6
-modulate = Color(1, 1, 1, 0)
 
-[node name="EpilogueCenter" type="CenterContainer" parent="."]
+[node name="EpilogueCenter" type="CenterContainer" parent="." unique_id=1964095799]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -42,7 +41,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="EpilogueText" type="Label" parent="EpilogueCenter"]
+[node name="EpilogueText" type="Label" parent="EpilogueCenter" unique_id=1211988475]
+modulate = Color(1, 1, 1, 0)
 custom_minimum_size = Vector2(1000, 0)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_font")
@@ -51,24 +51,25 @@ text = "John Godot reached the moon, and lived happily ever after"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
-modulate = Color(1, 1, 1, 0)
 
-[node name="CreditsViewport" type="Control" parent="."]
+[node name="CreditsViewport" type="Control" parent="." unique_id=1507117]
 visible = false
+clip_contents = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-clip_contents = true
 
-[node name="CreditsRoll" type="VBoxContainer" parent="CreditsViewport"]
+[node name="CreditsRoll" type="VBoxContainer" parent="CreditsViewport" unique_id=1246754]
+layout_mode = 0
 size_flags_horizontal = 3
 theme_override_constants/separation = 32
 
-[node name="Title" type="Label" parent="CreditsViewport/CreditsRoll"]
+[node name="Title" type="Label" parent="CreditsViewport/CreditsRoll" unique_id=351832807]
 custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
 size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("3_font")
 theme_override_font_sizes/font_size = 60
@@ -76,28 +77,34 @@ text = "Credits"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Programming" type="Label" parent="CreditsViewport/CreditsRoll"]
+[node name="Programming" type="Label" parent="CreditsViewport/CreditsRoll" unique_id=354045973]
+layout_mode = 2
 size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("3_font")
 theme_override_font_sizes/font_size = 40
-text = "Programming & Scene Design\nGuayabR"
+text = "Programming & Scene Design
+GuayabR"
 horizontal_alignment = 1
 
-[node name="MenuMusic" type="Label" parent="CreditsViewport/CreditsRoll"]
+[node name="MenuMusic" type="Label" parent="CreditsViewport/CreditsRoll" unique_id=465487125]
+layout_mode = 2
 size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("3_font")
 theme_override_font_sizes/font_size = 40
-text = "Menu & Music Design\nMitchell"
+text = "Menu, Music Design, Programming & Art
+Mitchell"
 horizontal_alignment = 1
 
-[node name="Art" type="Label" parent="CreditsViewport/CreditsRoll"]
+[node name="Art" type="Label" parent="CreditsViewport/CreditsRoll" unique_id=298301189]
+layout_mode = 2
 size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("3_font")
 theme_override_font_sizes/font_size = 40
-text = "Art Design\nMihir"
+text = "Art Design
+Mihir"
 horizontal_alignment = 1
 
-[node name="PostCreditsActions" type="CenterContainer" parent="."]
+[node name="PostCreditsActions" type="CenterContainer" parent="." unique_id=1537305248]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -106,29 +113,29 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PostCreditsActions"]
+[node name="VBoxContainer" type="VBoxContainer" parent="PostCreditsActions" unique_id=1347355062]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="MainMenuButton" type="Button" parent="PostCreditsActions/VBoxContainer"]
+[node name="MainMenuButton" type="Button" parent="PostCreditsActions/VBoxContainer" unique_id=1251737421]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_font")
 theme_override_font_sizes/font_size = 36
 text = "Main Menu"
 
-[node name="LevelSelectButton" type="Button" parent="PostCreditsActions/VBoxContainer"]
+[node name="LevelSelectButton" type="Button" parent="PostCreditsActions/VBoxContainer" unique_id=1040540007]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_font")
 theme_override_font_sizes/font_size = 36
 text = "Level Select"
 
-[node name="QuitButton" type="Button" parent="PostCreditsActions/VBoxContainer"]
+[node name="QuitButton" type="Button" parent="PostCreditsActions/VBoxContainer" unique_id=1234650232]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_font")
 theme_override_font_sizes/font_size = 36
 text = "Quit"
 
-[node name="CompletionScreen" type="Control" parent="."]
+[node name="CompletionScreen" type="Control" parent="." unique_id=507142261]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -137,7 +144,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ColorRect" type="ColorRect" parent="CompletionScreen"]
+[node name="ColorRect" type="ColorRect" parent="CompletionScreen" unique_id=2144931148]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -146,7 +153,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.858824)
 
-[node name="CenterContainer" type="CenterContainer" parent="CompletionScreen"]
+[node name="CenterContainer" type="CenterContainer" parent="CompletionScreen" unique_id=1509121576]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -154,25 +161,25 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CompletionScreen/CenterContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CompletionScreen/CenterContainer" unique_id=1437214138]
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="Title" type="Label" parent="CompletionScreen/CenterContainer/VBoxContainer"]
+[node name="Title" type="Label" parent="CompletionScreen/CenterContainer/VBoxContainer" unique_id=143929821]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_font")
 theme_override_font_sizes/font_size = 48
 text = "Level Complete!"
 horizontal_alignment = 1
 
-[node name="Stats" type="Label" parent="CompletionScreen/CenterContainer/VBoxContainer"]
+[node name="Stats" type="Label" parent="CompletionScreen/CenterContainer/VBoxContainer" unique_id=1117546637]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_font")
 theme_override_font_sizes/font_size = 24
 text = "Stats"
 horizontal_alignment = 1
 
-[node name="ContinueButton" type="Button" parent="CompletionScreen/CenterContainer/VBoxContainer"]
+[node name="ContinueButton" type="Button" parent="CompletionScreen/CenterContainer/VBoxContainer" unique_id=1391011472]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_font")
 theme_override_font_sizes/font_size = 36
