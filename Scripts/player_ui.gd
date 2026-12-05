@@ -12,6 +12,7 @@ const JUMP_CHARGE_BAR_MAX := 1.25
 @onready var hp: ProgressBar = $MarginContainer/Control/hp
 @onready var jump_charge_ui: Control = $MarginContainer/Control/jump_charge
 @onready var jump_charge_bar: ProgressBar = $MarginContainer/Control/jump_charge/bar
+@onready var finish_progress: ProgressBar = $MarginContainer/Control/finish_progress
 @onready var coins: Label = $MarginContainer/Control/VBoxContainer/coins
 @onready var helium: Label = $MarginContainer/Control/VBoxContainer/helium
 @onready var deaths: Label = $MarginContainer/Control/VBoxContainer/deaths
@@ -21,6 +22,8 @@ const JUMP_CHARGE_BAR_MAX := 1.25
 @onready var fall_damage_flash: ColorRect = $FallDamageFlash
 
 var fall_damage_flash_tween: Tween
+var finish_orb: Area2D
+var finish_orb_lookup_complete := false
 
 func _ready() -> void:
 	mult_edit.text = str(Engine.time_scale)
@@ -140,6 +143,8 @@ func _is_player_ui_button(control: Control) -> bool:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if not player_parent: return
+
+	_update_finish_progress()
 	
 	# Show movement and input buffer states
 	d_velocity.text = "gravity = %s
@@ -206,6 +211,46 @@ func _process(delta: float) -> void:
 	coins.text = "Coins: " + str(player_parent.collectible_stats["Coins"])
 	helium.text = "Helium Cans: " + str(player_parent.collectible_stats["Helium"])
 	deaths.text = "Deaths: " + str(Constants.deaths)
+
+func _update_finish_progress() -> void:
+	if not finish_orb_lookup_complete:
+		finish_orb = _find_finish_orb()
+		finish_orb_lookup_complete = true
+		if finish_orb == null:
+			push_warning("Could not find an End jump orb under the player's parent world.")
+
+	if finish_orb == null or not is_instance_valid(finish_orb):
+		finish_progress.hide()
+		return
+
+	finish_progress.show()
+	var finish_y := finish_orb.global_position.y
+	finish_progress.max_value = maxf(absf(finish_y), 1.0)
+	finish_progress.value = player_parent.global_position.y * signf(finish_y)
+
+func _find_finish_orb() -> Area2D:
+	var world := player_parent.get_parent()
+	if world == null:
+		return null
+
+	var legacy_end_orb: Area2D
+	for candidate in world.find_children("*", "Area2D", true, false):
+		var has_orb_type := false
+		for property in candidate.get_property_list():
+			if property["name"] == "jump_orb_type":
+				has_orb_type = true
+				break
+		if not has_orb_type:
+			continue
+
+		var orb := candidate as Area2D
+		match int(candidate.get("jump_orb_type")):
+			4:
+				return orb
+			3:
+				legacy_end_orb = orb
+
+	return legacy_end_orb
 
 func _update_position_placeholders() -> void:
 	if player_parent == null:
