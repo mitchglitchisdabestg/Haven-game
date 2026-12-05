@@ -8,7 +8,8 @@ const LEVEL_SCENE_PATHS := {
 	Level.TUTORIAL: "res://Scenes/tutorial.tscn",
 	Level.TUTORIAL_PART_2: "res://Scenes/tutorialnew.tscn",
 	Level.EARTH: "res://Scenes/earth.tscn",
-	Level.CLOUDS: "res://Scenes/clouds.tscn"
+	Level.CLOUDS: "res://Scenes/clouds.tscn",
+	Level.SPACE: "res://Scenes/basic_platforms.tscn"
 }
 const REPLAY_GHOST_SCENE: PackedScene = preload("res://Scenes/replay_ghost.tscn")
 
@@ -65,6 +66,17 @@ func _ready() -> void:
 			_abort_replay_playback()
 		return
 	add_child(level_scene.instantiate())
+	
+	var level_stream
+	match level_to_load:
+		0, 1: level_stream = preload("res://Resources/Sound/Music/Zorb acesend 1 (factory.mp3")
+		2, 3: level_stream = preload("res://Resources/Sound/Music/Zorb acesend 2(Sky).mp3")
+		4: level_stream = preload("res://Resources/Sound/Music/Zorb acesend 3(Space).mp3")
+	
+	Constants.song.stop()
+	Constants.song.stream = level_stream
+	Constants.song.play()
+	
 	if ReplayManager.is_playback_active():
 		_start_replay_playback()
 

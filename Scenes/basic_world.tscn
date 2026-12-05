@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://b4xs3ned11l6y" path="res://Resources/Images/factory.png" id="1_7d3xn"]
 [ext_resource type="Script" uid="uid://cakmxkyxldpq6" path="res://Scripts/basic_world.gd" id="1_e14uv"]
 [ext_resource type="PackedScene" uid="uid://s5knk7obedau" path="res://Scenes/player.tscn" id="2_rqcs4"]
-[ext_resource type="Texture2D" uid="uid://868h3inhpqs" path="res://Resources/Prototype/Dark/texture_07.png" id="3_7d3xn"]
+[ext_resource type="Texture2D" uid="uid://ioqhr5y5nufb" path="res://Resources/Images/ground.png" id="4_7d3xn"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_rqcs4"]
 
@@ -22,15 +22,14 @@ expand_mode = 3
 [node name="world_boundary" type="CollisionShape2D" parent="." unique_id=2085683967]
 shape = SubResource("WorldBoundaryShape2D_rqcs4")
 
-[node name="world_boundary_texture" type="Sprite2D" parent="." unique_id=134581438]
-z_index = 1
-texture_repeat = 2
-position = Vector2(0, 17)
-scale = Vector2(1, 0.095)
-texture = ExtResource("3_7d3xn")
-region_enabled = true
-region_rect = Rect2(-56575.324, 0, 94397.91, 338.90234)
-
 [node name="player" parent="." unique_id=1185885422 instance=ExtResource("2_rqcs4")]
 z_index = 2
 position = Vector2(0, -248)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1179431674]
+texture_filter = 1
+texture_repeat = 3
+position = Vector2(0, 149)
+texture = ExtResource("4_7d3xn")
+region_enabled = true
+region_rect = Rect2(-86238.875, 554.1732, 173477.75, 444.2234)

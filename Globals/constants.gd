@@ -35,8 +35,13 @@ func _ready() -> void:
 	load_selected_skin()
 	if OS.get_name() != "Web": add_audio()
 
+var song: AudioStreamPlayer
+
 func add_audio() -> void:
-	add_child(load("res://Scenes/Main menu/audio_stream_player.tscn").instantiate())
+	SettingsManager.add_music_bus()
+	song = load("res://Scenes/Main menu/audio_stream_player.tscn").instantiate()
+	song.bus = "Music"
+	add_child(song)
 
 func save_coins() -> void:
 	var config := ConfigFile.new()
