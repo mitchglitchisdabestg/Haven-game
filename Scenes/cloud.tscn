@@ -10,6 +10,15 @@ height = 164.0
 [node name="cloud" type="Area2D" unique_id=98413713]
 script = ExtResource("1_8hs1w")
 
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=848654199]
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=959544816]
+visible = false
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_eg8xt")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=105635269]
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_eg8xt")
