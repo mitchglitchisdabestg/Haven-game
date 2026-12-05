@@ -115,9 +115,10 @@ offset_top = -150.0
 offset_right = -278.0
 offset_bottom = 150.0
 grow_horizontal = 0
+grow_vertical = 2
+tooltip_text = "Progress to finish"
 fill_mode = 3
 show_percentage = false
-tooltip_text = "Progress to finish"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Control" unique_id=1056880214]
 layout_mode = 0
@@ -137,6 +138,7 @@ layout_mode = 2
 text = "Deaths: 0"
 
 [node name="debug" type="Control" parent="MarginContainer" unique_id=610157372]
+visible = false
 layout_mode = 2
 
 [node name="text_cont" type="VBoxContainer" parent="MarginContainer/debug" unique_id=1593596982]
