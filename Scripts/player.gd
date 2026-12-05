@@ -279,7 +279,14 @@ func _physics_process(delta: float) -> void:
 	direction = Input.get_axis("left", "right")
 	# Figure out if the player should be wall sliding
 	
-	if is_on_wall() and !is_on_floor() and velocity.y > 0 and direction != 0 and direction *get_wall_normal().x < 0:
+	if (
+		is_on_wall()
+		and not _is_touching_world_border()
+		and not is_on_floor()
+		and velocity.y > 0
+		and direction != 0
+		and direction * get_wall_normal().x < 0
+	):
 		is_wall_sliding = true
 	else:
 		is_wall_sliding = false
@@ -548,6 +555,19 @@ func _update_wall_jump_probes() -> void:
 		wall_jump_rearm_blocked = false
 	can_wall_jump = is_near_wall_jump_surface and not wall_jump_rearm_blocked
 	wall_jump_direction = signf(closest_normal.x) if is_near_wall_jump_surface else 0.0
+
+
+func _is_touching_world_border() -> bool:
+	for collision_index in get_slide_collision_count():
+		var collision := get_slide_collision(collision_index)
+		var collider := collision.get_collider() as Node
+		if (
+			collider != null
+			and collider.is_in_group("world_borders")
+			and absf(collision.get_normal().x) >= WALL_JUMP_MIN_HORIZONTAL_NORMAL
+		):
+			return true
+	return false
 
 
 func _spawn_surface_jump_burst(charged: bool) -> void:

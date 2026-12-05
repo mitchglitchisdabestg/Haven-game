@@ -7,6 +7,12 @@
 [sub_resource type="Gradient" id="Gradient_usgnq"]
 colors = PackedColorArray(0, 0.5686275, 1, 1, 0.81960785, 1, 1, 0.78039217)
 
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_usgnq"]
+normal = Vector2(-1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_kt4y7"]
+normal = Vector2(1, 0)
+
 [node name="clouds" type="Node2D" unique_id=56079047]
 
 [node name="cloud" parent="." unique_id=98413713 instance=ExtResource("1_ntjbq")]
@@ -552,3 +558,18 @@ z_index = -1
 position = Vector2(0.31245482, 9.686245)
 scale = Vector2(0.1271725, 0.1271725)
 texture = ExtResource("3_kt4y7")
+
+[node name="world_borders" type="Node2D" parent="." unique_id=1852027692]
+
+[node name="world_border" type="StaticBody2D" parent="world_borders" unique_id=2091867211]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="world_borders/world_border" unique_id=1109665045]
+position = Vector2(2240, -7069)
+shape = SubResource("WorldBoundaryShape2D_usgnq")
+
+[node name="world_border2" type="StaticBody2D" parent="world_borders" unique_id=1258831713]
+position = Vector2(-3779, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="world_borders/world_border2" unique_id=1172496378]
+position = Vector2(2240, -7069)
+shape = SubResource("WorldBoundaryShape2D_kt4y7")

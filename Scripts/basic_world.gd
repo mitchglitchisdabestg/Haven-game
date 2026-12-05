@@ -65,7 +65,9 @@ func _ready() -> void:
 		if ReplayManager.is_playback_active():
 			_abort_replay_playback()
 		return
-	add_child(level_scene.instantiate())
+	var level_instance := level_scene.instantiate()
+	add_child(level_instance)
+	_ignore_world_borders_for_wall_jumps(level_instance)
 	
 	var level_stream
 	match level_to_load:
@@ -79,6 +81,28 @@ func _ready() -> void:
 	
 	if ReplayManager.is_playback_active():
 		_start_replay_playback()
+
+func _ignore_world_borders_for_wall_jumps(level_instance: Node) -> void:
+	var world_borders := level_instance.find_child("world_borders", true, false)
+	if world_borders == null:
+		return
+
+	var player := get_node_or_null("player") as CharacterBody2D
+	if player == null:
+		push_error("Cannot ignore world borders for wall jumps: player node is missing.")
+		return
+
+	var left_wall_ray := player.get_node_or_null("left_wall_ray") as RayCast2D
+	var right_wall_ray := player.get_node_or_null("right_wall_ray") as RayCast2D
+	if left_wall_ray == null or right_wall_ray == null:
+		push_error("Cannot ignore world borders for wall jumps: player wall raycasts are missing.")
+		return
+
+	for border in world_borders.find_children("*", "StaticBody2D", true, false):
+		var static_body := border as StaticBody2D
+		static_body.add_to_group("world_borders")
+		left_wall_ray.add_exception(static_body)
+		right_wall_ray.add_exception(static_body)
 
 
 func supports_level(level_id: int) -> bool:
