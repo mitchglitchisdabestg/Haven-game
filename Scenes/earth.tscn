@@ -1,10 +1,12 @@
-[gd_scene format=3 uid="uid://bf2m5ak5grdre"]
+[gd_scene format=4 uid="uid://bf2m5ak5grdre"]
 
 [ext_resource type="PackedScene" uid="uid://chqyu0y7vnci0" path="res://Scenes/basic_platform.tscn" id="1_ngbl3"]
 [ext_resource type="PackedScene" uid="uid://d2wg6ekgco54d" path="res://Scenes/jump_pad_area.tscn" id="2_8nujt"]
 [ext_resource type="PackedScene" uid="uid://d4bik70fwevov" path="res://Scenes/jump_orb_area.tscn" id="3_i8j47"]
 [ext_resource type="PackedScene" uid="uid://21us1w2ajlnl" path="res://Scenes/collectible.tscn" id="4_k5h48"]
 [ext_resource type="PackedScene" uid="uid://dx61ohyn8ouom" path="res://Scenes/cloud.tscn" id="5_13f04"]
+[ext_resource type="Texture2D" uid="uid://ioqhr5y5nufb" path="res://Resources/Images/ground.png" id="6_omlhd"]
+[ext_resource type="PackedScene" uid="uid://d3lm8miq3ei5y" path="res://Scenes/prototype_tilemap.tscn" id="7_n01jb"]
 
 [node name="earth" type="Node2D" unique_id=1902116238]
 
@@ -12,10 +14,6 @@
 position = Vector2(540, -845)
 size_x = 288
 size_y = 1691
-
-[node name="StaticBody2D2" parent="." unique_id=376297896 instance=ExtResource("1_ngbl3")]
-position = Vector2(-1122, -812)
-size_y = 1636
 
 [node name="StaticBody2D3" parent="." unique_id=4099404 instance=ExtResource("1_ngbl3")]
 position = Vector2(1348, -2520)
@@ -69,3 +67,14 @@ jump_orb_type = 3
 
 [node name="cloud" parent="." unique_id=98413713 instance=ExtResource("5_13f04")]
 position = Vector2(-539, -562)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1963947844]
+texture_repeat = 3
+position = Vector2(0, 116)
+texture = ExtResource("6_omlhd")
+region_enabled = true
+region_rect = Rect2(-86238.875, 554.1732, 173477.75, 444.2234)
+
+[node name="Tilemap" parent="." unique_id=1786692444 instance=ExtResource("7_n01jb")]
+tile_map_data = PackedByteArray("AAD1//P/AwAAAAAAAAD2//P/AwABAAAAAAD3//P/AwACAAAAAAD4//P/AwABAAAAAAD5//P/AwACAAAAAAD1//T/AwAAAAEAAAD1//X/AwAAAAEAAAD1//b/AwAAAAEAAAD1//f/AwAAAAEAAAD1//j/AwAAAAEAAAD1//n/AwAAAAEAAAD1//r/AwAAAAEAAAD1//v/AwAAAAEAAAD1//z/AwAAAAEAAAD1//3/AwAAAAEAAAD1//7/AwAAAAEAAAD2//7/AwABAAEAAAD2//3/AwABAAAAAAD2//z/AwABAAEAAAD2//v/AwABAAAAAAD2//r/AwABAAEAAAD2//n/AwABAAAAAAD2//j/AwABAAEAAAD2//f/AwABAAAAAAD2//b/AwABAAEAAAD2//X/AwABAAAAAAD2//T/AwABAAEAAAD1////AwACAAEAAAD2////AwACAAEAAAD3////AwACAAEAAAD4////AwACAAEAAAD5////AwADAAEAAAD5//7/AwADAAEAAAD5//3/AwABAAEAAAD5//z/AwADAAEAAAD5//v/AwABAAEAAAD5//r/AwADAAEAAAD5//n/AwABAAEAAAD5//j/AwADAAEAAAD5//f/AwABAAEAAAD5//b/AwADAAEAAAD5//X/AwABAAEAAAD5//T/AwADAAEAAAD3//T/AwACAAAAAAD3//X/AwACAAAAAAD3//b/AwACAAAAAAD3//f/AwACAAAAAAD3//j/AwACAAAAAAD3//n/AwACAAAAAAD3//r/AwACAAAAAAD3//v/AwACAAAAAAD3//z/AwACAAEAAAD3//3/AwACAAAAAAD3//7/AwACAAEAAAD4//r/AwACAAEAAAD4//n/AwACAAEAAAD4//j/AwACAAEAAAD4//f/AwACAAEAAAD4//b/AwACAAEAAAD4//X/AwACAAEAAAD4//T/AwACAAEAAAD4//v/AwACAAEAAAD4//z/AwACAAEAAAD4//3/AwACAAEAAAD4//7/AwACAAEAAAA=")
+collision_visibility_mode = 0
