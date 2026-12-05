@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://d2wg6ekgco54d" path="res://Scenes/jump_pad_area.tscn" id="2_8nujt"]
 [ext_resource type="PackedScene" uid="uid://d4bik70fwevov" path="res://Scenes/jump_orb_area.tscn" id="3_i8j47"]
 [ext_resource type="PackedScene" uid="uid://21us1w2ajlnl" path="res://Scenes/collectible.tscn" id="4_k5h48"]
+[ext_resource type="PackedScene" uid="uid://dx61ohyn8ouom" path="res://Scenes/cloud.tscn" id="5_13f04"]
 
 [node name="earth" type="Node2D" unique_id=1902116238]
 
@@ -65,3 +66,6 @@ collectible_type = 1
 [node name="jump_orb_area2" parent="." unique_id=1910929881 instance=ExtResource("3_i8j47")]
 position = Vector2(-609, -6318)
 jump_orb_type = 3
+
+[node name="cloud" parent="." unique_id=98413713 instance=ExtResource("5_13f04")]
+position = Vector2(-539, -562)

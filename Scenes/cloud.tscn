@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dx61ohyn8ouom"]
+
+[ext_resource type="Script" uid="uid://6eoba26kols7" path="res://Scripts/cloud.gd" id="1_8hs1w"]
+[ext_resource type="Texture2D" uid="uid://dfrehxbqhw0lk" path="res://Resources/Images/cloud1.png" id="2_u17if"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_eg8xt"]
+radius = 34.0
+height = 164.0
+
+[node name="cloud" type="Area2D" unique_id=98413713]
+script = ExtResource("1_8hs1w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=105635269]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_eg8xt")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=275036013]
+z_index = 3
+texture_filter = 1
+scale = Vector2(1.94, 1.94)
+texture = ExtResource("2_u17if")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
