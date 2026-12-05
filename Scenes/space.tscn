@@ -1,25 +1,347 @@
 [gd_scene format=3 uid="uid://dnjar4ma46e2h"]
 
 [ext_resource type="PackedScene" uid="uid://cfjkmyin42ple" path="res://Scenes/moving_platform.tscn" id="1_0ll74"]
+[ext_resource type="Texture2D" uid="uid://dfhpjyud7rh4j" path="res://Scenes/LevelsMihir/space.png" id="1_p3ued"]
+[ext_resource type="PackedScene" uid="uid://d4bik70fwevov" path="res://Scenes/jump_orb_area.tscn" id="3_2fo43"]
+[ext_resource type="PackedScene" uid="uid://21us1w2ajlnl" path="res://Scenes/collectible.tscn" id="4_wnfdr"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_wnfdr"]
+normal = Vector2(-1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_bj3u6"]
+normal = Vector2(1, 0)
 
 [node name="space" type="Node2D" unique_id=133829571]
 
-[node name="moving_platform" parent="." unique_id=496300117 instance=ExtResource("1_0ll74")]
-position = Vector2(165, -164)
-movement_speed = 27.0
-rotate_sprite_continuously = true
+[node name="bg" type="Sprite2D" parent="." unique_id=790052318]
+texture_repeat = 3
+position = Vector2(-1.333313, -353.5)
+texture = ExtResource("1_p3ued")
+region_enabled = true
+region_rect = Rect2(-13395.703, -7908.0596, 27943.406, 16464.12)
 
-[node name="moving_platform2" parent="." unique_id=1470017356 instance=ExtResource("1_0ll74")]
-position = Vector2(-185, -275)
+[node name="moving_platform18" parent="." unique_id=1470017356 instance=ExtResource("1_0ll74")]
+position = Vector2(-414, -2108)
+scale = Vector2(1.5276427, 1.5276427)
+movement_offset = Vector2(0, 0)
+movement_speed = 0.0
+rotate_sprite_continuously = true
+sprite_rotation_speed_degrees = 8.34
+
+[node name="moving_platform28" parent="." unique_id=1547581096 instance=ExtResource("1_0ll74")]
+position = Vector2(1947, -4288)
+scale = Vector2(1.5276427, 1.5276427)
+movement_offset = Vector2(0, 0)
+movement_speed = 0.0
+sprite_variant = 1
+rotate_sprite_continuously = true
+sprite_rotation_speed_degrees = 8.34
+
+[node name="moving_platform31" parent="." unique_id=174365517 instance=ExtResource("1_0ll74")]
+position = Vector2(-589, -4973)
+scale = Vector2(1.5276427, 1.5276427)
+movement_offset = Vector2(0, 0)
+movement_speed = 0.0
+sprite_variant = 1
+rotate_sprite_continuously = true
+sprite_rotation_speed_degrees = 8.34
+
+[node name="moving_platform19" parent="." unique_id=2103524943 instance=ExtResource("1_0ll74")]
+position = Vector2(1594, -523)
+scale = Vector2(1.5276427, 1.5276427)
+movement_offset = Vector2(0, 0)
+movement_speed = 0.0
+rotate_sprite_continuously = true
+sprite_rotation_speed_degrees = 8.34
+
+[node name="moving_platform20" parent="." unique_id=1706409326 instance=ExtResource("1_0ll74")]
+position = Vector2(1772.9999, -2726)
+scale = Vector2(1.5276427, 1.5276427)
+movement_offset = Vector2(0, 0)
+movement_speed = 0.0
+rotate_sprite_continuously = true
+sprite_rotation_speed_degrees = 8.34
+
+[node name="moving_platform" parent="." unique_id=496300117 instance=ExtResource("1_0ll74")]
+position = Vector2(947, -217)
 movement_speed = 27.0
 rotate_sprite_continuously = true
+rotation_speed_variation = 0.85
+
+[node name="moving_platform2" parent="." unique_id=806492992 instance=ExtResource("1_0ll74")]
+position = Vector2(-185, -275)
+movement_offset = Vector2(-200, 0)
+movement_speed = 15.0
+sprite_variant = 1
+rotate_sprite_continuously = true
+rotation_speed_variation = 0.85
 
 [node name="moving_platform3" parent="." unique_id=1719412439 instance=ExtResource("1_0ll74")]
-position = Vector2(127, -504)
+position = Vector2(438, -439)
 movement_speed = 27.0
+sprite_variant = 1
 rotate_sprite_continuously = true
+rotation_speed_variation = 0.85
 
 [node name="moving_platform4" parent="." unique_id=2090749837 instance=ExtResource("1_0ll74")]
-position = Vector2(-315, -592)
+position = Vector2(-520, -554)
+movement_offset = Vector2(-200, 0)
+movement_speed = 15.0
+rotate_sprite_continuously = true
+rotation_speed_variation = 0.85
+
+[node name="moving_platform5" parent="." unique_id=217121889 instance=ExtResource("1_0ll74")]
+position = Vector2(-23, -912)
+movement_offset = Vector2(-200, 0)
+movement_speed = 15.0
+sprite_variant = 1
+rotate_sprite_continuously = true
+rotation_speed_variation = 0.85
+
+[node name="moving_platform6" parent="." unique_id=1078240862 instance=ExtResource("1_0ll74")]
+position = Vector2(-535, -1185)
+movement_offset = Vector2(-200, 0)
+movement_speed = 15.0
+rotate_sprite_continuously = true
+rotation_speed_variation = 0.85
+
+[node name="moving_platform7" parent="." unique_id=649260785 instance=ExtResource("1_0ll74")]
+position = Vector2(-12, -1558)
+movement_offset = Vector2(-200, 0)
+movement_speed = 15.0
+rotate_sprite_continuously = true
+rotation_speed_variation = 0.85
+
+[node name="moving_platform8" parent="." unique_id=872186931 instance=ExtResource("1_0ll74")]
+position = Vector2(437, -1129)
+movement_offset = Vector2(250, 0)
+movement_speed = 5.0
+sprite_variant = 1
+rotate_sprite_continuously = true
+rotation_speed_variation = 0.85
+
+[node name="moving_platform9" parent="." unique_id=1150392345 instance=ExtResource("1_0ll74")]
+position = Vector2(1057, -714)
 movement_speed = 27.0
 rotate_sprite_continuously = true
+rotation_speed_variation = 0.85
+
+[node name="moving_platform21" parent="." unique_id=2009890161 instance=ExtResource("1_0ll74")]
+position = Vector2(-33, -2843)
+movement_speed = 27.0
+sprite_variant = 1
+rotate_sprite_continuously = true
+rotation_speed_variation = 0.85
+
+[node name="moving_platform22" parent="." unique_id=711303382 instance=ExtResource("1_0ll74")]
+position = Vector2(-991, -2958)
+movement_offset = Vector2(-200, 0)
+movement_speed = 15.0
+rotate_sprite_continuously = true
+rotation_speed_variation = 0.85
+
+[node name="moving_platform23" parent="." unique_id=2086564053 instance=ExtResource("1_0ll74")]
+position = Vector2(-494, -3316)
+movement_offset = Vector2(-200, 0)
+movement_speed = 15.0
+sprite_variant = 1
+rotate_sprite_continuously = true
+rotation_speed_variation = 0.85
+
+[node name="moving_platform24" parent="." unique_id=793368307 instance=ExtResource("1_0ll74")]
+position = Vector2(-1006, -3589)
+movement_offset = Vector2(-200, 0)
+movement_speed = 15.0
+rotate_sprite_continuously = true
+rotation_speed_variation = 0.85
+
+[node name="moving_platform25" parent="." unique_id=778138451 instance=ExtResource("1_0ll74")]
+position = Vector2(291, -4130)
+movement_offset = Vector2(-200, 0)
+movement_speed = 15.0
+rotate_sprite_continuously = true
+rotation_speed_variation = 0.85
+
+[node name="moving_platform29" parent="." unique_id=1734412852 instance=ExtResource("1_0ll74")]
+position = Vector2(1078, -4735)
+movement_speed = 30.0
+rotate_sprite_continuously = true
+rotation_speed_variation = 0.85
+
+[node name="moving_platform30" parent="." unique_id=268648626 instance=ExtResource("1_0ll74")]
+position = Vector2(118, -5194)
+movement_offset = Vector2(-400, 0)
+movement_speed = 30.0
+rotate_sprite_continuously = true
+rotation_speed_variation = 0.85
+
+[node name="moving_platform26" parent="." unique_id=1081335792 instance=ExtResource("1_0ll74")]
+position = Vector2(1426, -3533)
+movement_offset = Vector2(250, 0)
+movement_speed = 5.0
+sprite_variant = 1
+rotate_sprite_continuously = true
+rotation_speed_variation = 0.85
+
+[node name="moving_platform27" parent="." unique_id=1144554478 instance=ExtResource("1_0ll74")]
+position = Vector2(539, -3246)
+movement_speed = 27.0
+rotate_sprite_continuously = true
+rotation_speed_variation = 0.85
+
+[node name="moving_platform32" parent="." unique_id=45842629 instance=ExtResource("1_0ll74")]
+position = Vector2(58, -3653)
+movement_speed = 27.0
+rotate_sprite_continuously = true
+rotation_speed_variation = 0.85
+
+[node name="moving_platform33" parent="." unique_id=2003292634 instance=ExtResource("1_0ll74")]
+position = Vector2(1257, -4112)
+movement_speed = 27.0
+sprite_variant = 1
+rotate_sprite_continuously = true
+rotation_speed_variation = 0.85
+
+[node name="moving_platform34" parent="." unique_id=1597422149 instance=ExtResource("1_0ll74")]
+position = Vector2(-534, -4445)
+movement_speed = 27.0
+sprite_variant = 1
+rotate_sprite_continuously = true
+rotation_speed_variation = 0.85
+
+[node name="moving_platform35" parent="." unique_id=384400358 instance=ExtResource("1_0ll74")]
+position = Vector2(2174, -3705)
+movement_speed = 27.0
+sprite_variant = 1
+rotate_sprite_continuously = true
+rotation_speed_variation = 0.85
+
+[node name="moving_platform36" parent="." unique_id=562681862 instance=ExtResource("1_0ll74")]
+position = Vector2(-845, -2617)
+movement_speed = 27.0
+sprite_variant = 1
+rotate_sprite_continuously = true
+rotation_speed_variation = 0.85
+
+[node name="moving_platform37" parent="." unique_id=575054090 instance=ExtResource("1_0ll74")]
+position = Vector2(-1467, -4016)
+movement_speed = 27.0
+sprite_variant = 1
+rotate_sprite_continuously = true
+rotation_speed_variation = 0.85
+
+[node name="moving_platform17" parent="." unique_id=2017233223 instance=ExtResource("1_0ll74")]
+position = Vector2(1421, -1101)
+movement_speed = 27.0
+sprite_variant = 1
+rotate_sprite_continuously = true
+rotation_speed_variation = 0.85
+
+[node name="moving_platform10" parent="." unique_id=201951511 instance=ExtResource("1_0ll74")]
+position = Vector2(931, -1456)
+movement_offset = Vector2(-200, 0)
+movement_speed = 15.0
+sprite_variant = 1
+rotate_sprite_continuously = true
+rotation_speed_variation = 0.85
+
+[node name="moving_platform11" parent="." unique_id=959651228 instance=ExtResource("1_0ll74")]
+position = Vector2(1554, -1620)
+movement_speed = 27.0
+sprite_variant = 1
+rotate_sprite_continuously = true
+rotation_speed_variation = 0.85
+
+[node name="moving_platform12" parent="." unique_id=1879548199 instance=ExtResource("1_0ll74")]
+position = Vector2(596, -1735)
+movement_offset = Vector2(-200, 0)
+movement_speed = 15.0
+rotate_sprite_continuously = true
+rotation_speed_variation = 0.85
+
+[node name="moving_platform13" parent="." unique_id=1281328661 instance=ExtResource("1_0ll74")]
+position = Vector2(1093, -2093)
+movement_offset = Vector2(-200, 0)
+movement_speed = 15.0
+sprite_variant = 1
+rotate_sprite_continuously = true
+rotation_speed_variation = 0.85
+
+[node name="moving_platform14" parent="." unique_id=873851187 instance=ExtResource("1_0ll74")]
+position = Vector2(581, -2366)
+movement_offset = Vector2(-200, 0)
+movement_speed = 15.0
+rotate_sprite_continuously = true
+rotation_speed_variation = 0.85
+
+[node name="moving_platform15" parent="." unique_id=1358677917 instance=ExtResource("1_0ll74")]
+position = Vector2(1104, -2739)
+movement_offset = Vector2(-200, 0)
+movement_speed = 15.0
+rotate_sprite_continuously = true
+rotation_speed_variation = 0.85
+
+[node name="moving_platform16" parent="." unique_id=1207172953 instance=ExtResource("1_0ll74")]
+position = Vector2(1553, -2310)
+movement_offset = Vector2(250, 0)
+movement_speed = 5.0
+sprite_variant = 1
+rotate_sprite_continuously = true
+rotation_speed_variation = 0.85
+
+[node name="jump_orb_area" parent="." unique_id=1910929881 instance=ExtResource("3_2fo43")]
+position = Vector2(354, -5735.0005)
+scale = Vector2(1.8082284, 1.8082284)
+jump_orb_type = 3
+
+[node name="collectible" parent="." unique_id=1045126076 instance=ExtResource("4_wnfdr")]
+position = Vector2(1581, -716)
+
+[node name="collectible2" parent="." unique_id=87657780 instance=ExtResource("4_wnfdr")]
+position = Vector2(1581, -830)
+
+[node name="collectible3" parent="." unique_id=793228184 instance=ExtResource("4_wnfdr")]
+position = Vector2(-533, -1340)
+
+[node name="collectible4" parent="." unique_id=1987186800 instance=ExtResource("4_wnfdr")]
+position = Vector2(-412, -2315)
+
+[node name="collectible5" parent="." unique_id=1890399615 instance=ExtResource("4_wnfdr")]
+position = Vector2(-412, -2450)
+
+[node name="collectible6" parent="." unique_id=826642242 instance=ExtResource("4_wnfdr")]
+position = Vector2(1759, -2909)
+
+[node name="collectible7" parent="." unique_id=740251323 instance=ExtResource("4_wnfdr")]
+position = Vector2(1759, -3025)
+
+[node name="collectible8" parent="." unique_id=1373399203 instance=ExtResource("4_wnfdr")]
+position = Vector2(738, -2496)
+collectible_type = 1
+
+[node name="collectible9" parent="." unique_id=1635829333 instance=ExtResource("4_wnfdr")]
+position = Vector2(613, -1877)
+collectible_type = 2
+
+[node name="collectible10" parent="." unique_id=1064555885 instance=ExtResource("4_wnfdr")]
+position = Vector2(-575, -5190)
+collectible_type = 2
+
+[node name="collectible11" parent="." unique_id=931164211 instance=ExtResource("4_wnfdr")]
+position = Vector2(1957, -4498)
+collectible_type = 2
+
+[node name="world_borders" type="Node2D" parent="." unique_id=1816172259]
+
+[node name="world_border" type="StaticBody2D" parent="world_borders" unique_id=2034020897]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="world_borders/world_border" unique_id=1037936526]
+position = Vector2(2726, -165)
+shape = SubResource("WorldBoundaryShape2D_wnfdr")
+
+[node name="world_border2" type="StaticBody2D" parent="world_borders" unique_id=98960691]
+position = Vector2(-3779, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="world_borders/world_border2" unique_id=948337873]
+position = Vector2(1987, -59)
+shape = SubResource("WorldBoundaryShape2D_bj3u6")

@@ -8,6 +8,7 @@ const SAVE_DATA_PASSWORD := "HavenGameLocalSave_v1"
 const SKIN_RESOURCE_DIRECTORY := "res://Resources/Skins"
 
 var deaths: int = 0
+var space_completion_stats: Dictionary = {}
 var health_potion_amount: float = 35.0
 
 const LEVEL_TUTORIAL = 0

@@ -1,11 +1,15 @@
 [gd_scene format=3 uid="uid://cfjkmyin42ple"]
 
-[ext_resource type="Script" uid="uid://j537msdcfoxi" path="res://Scripts/moving_platform.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://epthnv52nt7v" path="res://Scripts/moving_platform.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://c28soj524tceh" path="res://Resources/Images/meteorite1.png" id="2_anqd2"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_usgnq"]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_meteorite1"]
 radius = 59.0
 height = 198.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_meteorite2"]
+radius = 58.0
+height = 160.0
 
 [node name="moving_platform" type="AnimatableBody2D" unique_id=1470017356]
 script = ExtResource("1_script")
@@ -17,4 +21,10 @@ texture = ExtResource("2_anqd2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=961385249]
 rotation = 1.5707964
-shape = SubResource("CapsuleShape2D_usgnq")
+shape = SubResource("CapsuleShape2D_meteorite1")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1747920123]
+position = Vector2(-15, -11)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_meteorite2")
+disabled = true

@@ -416,6 +416,42 @@ func _validate_sample(sample: Dictionary, sample_index: int) -> bool:
 	if sample.has("simulation_gravity") and not _is_numeric_pair(sample["simulation_gravity"]):
 		push_error("Replay sample %d has an invalid simulation_gravity vector." % sample_index)
 		return false
+	if sample.has("moving_platforms"):
+		var moving_platforms: Variant = sample["moving_platforms"]
+		if typeof(moving_platforms) != TYPE_ARRAY:
+			push_error("Replay sample %d has an invalid moving_platforms list." % sample_index)
+			return false
+
+		for platform_value in moving_platforms:
+			if typeof(platform_value) != TYPE_DICTIONARY:
+				push_error("Replay sample %d has an invalid moving platform state." % sample_index)
+				return false
+
+			var platform_state: Dictionary = platform_value
+			var node_path: Variant = platform_state.get("node_path")
+			var sprite_variant: Variant = platform_state.get("sprite_variant")
+			if typeof(node_path) != TYPE_STRING or str(node_path).is_empty():
+				push_error("Replay sample %d has an invalid moving platform path." % sample_index)
+				return false
+			if not _is_numeric_pair(platform_state.get("global_position")):
+				push_error("Replay sample %d has an invalid moving platform position." % sample_index)
+				return false
+			if not _is_number(platform_state.get("global_rotation")):
+				push_error("Replay sample %d has an invalid moving platform rotation." % sample_index)
+				return false
+			if (
+				platform_state.has("rotation_offset")
+				and not _is_number(platform_state["rotation_offset"])
+			):
+				push_error("Replay sample %d has an invalid moving platform rotation offset." % sample_index)
+				return false
+			if (
+				not _is_integer_value(sprite_variant)
+				or int(sprite_variant) < 0
+				or int(sprite_variant) > 1
+			):
+				push_error("Replay sample %d has an invalid moving platform sprite variant." % sample_index)
+				return false
 	if sample.has("health") and sample.has("max_health") and (
 		float(sample["max_health"]) <= 0.0
 		or float(sample["health"]) < 0.0

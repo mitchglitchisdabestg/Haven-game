@@ -40,6 +40,10 @@ const FATAL_FALL_SPEED := 4000.0
 const FALLING_ROLL_ROTATION_SPEED := 1.0
 const MAX_HEALTH: float = 100.0
 const REPLAY_SAVE_PROMPT_SCENE: PackedScene = preload("res://Scenes/replay_save_prompt.tscn")
+const SPACE_CREDITS_SCENE: PackedScene = preload("res://Scenes/space_credits.tscn")
+const SPACE_FALL_DAMAGE_MULTIPLIER := 0.8
+const CLOUDS_DANGER_FALL_SPEED := 3000.0
+const CLOUDS_DANGER_DETERIORATION_MULTIPLIER := 0.8
 
 @onready var player_sprite_parent: Node2D = $sprite_parent
 @onready var player_sprite: Sprite2D = $sprite_parent/circle_mask
@@ -116,6 +120,9 @@ var _end_flow_started: bool = false
 var _replay_save_prompt: ReplaySavePrompt
 
 func _ready() -> void:
+	if Constants.current_level == Constants.LEVEL_SPACE:
+		gravity.y = Constants.Gravity.SPACE
+
 	left_wall_ray.target_position = Vector2(-ball_radius - WALL_JUMP_DETECTION_MARGIN, 0.0)
 	right_wall_ray.target_position = Vector2(ball_radius + WALL_JUMP_DETECTION_MARGIN, 0.0)
 	left_wall_ray.collision_mask = collision_mask
@@ -454,6 +461,9 @@ func _physics_process(delta: float) -> void:
 			deteriorate_amount_mult = 1.0
 	else:
 		deteriorate_amount_mult = 0.0
+
+	if Constants.current_level == Constants.LEVEL_CLOUDS and velocity.y > CLOUDS_DANGER_FALL_SPEED:
+		deteriorate_amount_mult = CLOUDS_DANGER_DETERIORATION_MULTIPLIER
 	
 	# 4. Smooth Rolling Rotation
 	apply_roll_rotation(delta)
@@ -471,6 +481,17 @@ func _record_replay_state(simulation_delta: float = 0.0) -> void:
 
 
 func _get_replay_state() -> Dictionary:
+	var moving_platforms: Array[Dictionary] = []
+	for platform in get_tree().get_nodes_in_group("replay_tracked_platforms"):
+		if not platform.has_method("get_replay_state"):
+			continue
+
+		var platform_state: Variant = platform.call("get_replay_state")
+		if not platform_state is Dictionary:
+			push_error("Replay-tracked platform returned an invalid state: %s" % str(platform.get_path()))
+			continue
+		moving_platforms.append(platform_state)
+
 	return {
 		"position": [global_position.x, global_position.y],
 		"velocity": [velocity.x, velocity.y],
@@ -494,7 +515,8 @@ func _get_replay_state() -> Dictionary:
 		"times_charged_jumped": times_charged_jumped,
 		"times_wall_jumped": times_wall_jumped,
 		"times_charged_wall_jumped": times_charged_wall_jumped,
-		"simulation_gravity": [gravity.x, gravity.y]
+		"simulation_gravity": [gravity.x, gravity.y],
+		"moving_platforms": moving_platforms
 	}
 	
 
@@ -644,6 +666,9 @@ func _apply_fall_damage(impact_velocity_y: float, simulation_delta: float = 0.0)
 	else:
 		return 0.0
 
+	if Constants.current_level == Constants.LEVEL_SPACE:
+		damage_amount *= SPACE_FALL_DAMAGE_MULTIPLIER
+
 	var damage_dealt := minf(hp, damage_amount)
 	hp -= damage_dealt
 	if hp <= 0.0:
@@ -756,13 +781,13 @@ func _begin_end_flow() -> void:
 		return
 	_end_flow_started = true
 	if not ReplayManager.has_pending_recording():
-		_show_normal_end_screen()
+		_show_end_destination()
 		return
 
 	_replay_save_prompt = REPLAY_SAVE_PROMPT_SCENE.instantiate() as ReplaySavePrompt
 	if _replay_save_prompt == null:
 		push_error("Could not instantiate the replay save prompt.")
-		_show_normal_end_screen()
+		_show_end_destination()
 		return
 	$CanvasLayer.add_child(_replay_save_prompt)
 	_replay_save_prompt.save_confirmed.connect(_on_replay_save_confirmed)
@@ -776,13 +801,28 @@ func _on_replay_save_confirmed(replay_name: String) -> void:
 		return
 	_replay_save_prompt.queue_free()
 	_replay_save_prompt = null
-	_show_normal_end_screen()
+	_show_end_destination()
 
 
 func _on_replay_discard_requested() -> void:
 	ReplayManager.discard_pending_recording()
 	_replay_save_prompt.queue_free()
 	_replay_save_prompt = null
+	_show_end_destination()
+
+
+func _show_end_destination() -> void:
+	if not is_dead and Constants.current_level == Constants.LEVEL_SPACE:
+		Constants.space_completion_stats = {
+			"Coins": collectible_stats["Coins"],
+			"Helium": collectible_stats["Helium"],
+			"Deaths": Constants.deaths
+		}
+		var scene_change_error := get_tree().change_scene_to_packed(SPACE_CREDITS_SCENE)
+		if scene_change_error != OK:
+			push_error("Could not load the space ending credits scene: %s" % error_string(scene_change_error))
+		return
+
 	_show_normal_end_screen()
 
 

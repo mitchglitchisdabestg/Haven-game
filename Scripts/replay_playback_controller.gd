@@ -11,6 +11,8 @@ var _samples: Array[Dictionary] = []
 var _sample_times: Array[float] = []
 var _sound_events: Array[Dictionary] = []
 var _sound_event_times: Array[float] = []
+var _moving_platforms_by_path: Dictionary = {}
+var _reported_missing_platform_paths: Dictionary = {}
 var _elapsed_seconds: float = 0.0
 var _replay_duration: float = 0.0
 var _playback_speed: float = DEFAULT_PLAYBACK_SPEED
@@ -78,10 +80,12 @@ func start_playback(replay_data: Dictionary, ghost: ReplayGhost) -> void:
 	_is_free_camera = false
 	_is_scrubbing = false
 	_resume_after_scrub = false
+	_prepare_moving_platform_replay(_samples[0])
 	set_process(true)
 	SFX.set_replay_playback_speed(_playback_speed)
 	_ghost.reset_playback()
 	_ghost.apply_sample(_samples[0])
+	_apply_moving_platform_states(_samples[0])
 	_ghost.replay_camera.global_position = _ghost.global_position
 	_ghost.replay_camera.make_current()
 
@@ -245,6 +249,7 @@ func restart_playback() -> void:
 	SFX.set_replay_audio_paused(false)
 	_ghost.reset_playback()
 	_ghost.apply_sample(_samples[0])
+	_apply_moving_platform_states(_samples[0])
 	_hud.update_replay_state(_samples[0])
 	if not _is_free_camera:
 		recenter_camera()
@@ -268,6 +273,7 @@ func _apply_state_at_time(replay_time: float) -> void:
 		_next_sample_index = final_sample_index
 		var final_sample: Dictionary = _samples[final_sample_index]
 		_ghost.apply_sample(final_sample)
+		_apply_moving_platform_states(final_sample)
 		if is_instance_valid(_hud):
 			_hud.update_replay_state(final_sample)
 	else:
@@ -283,6 +289,11 @@ func _apply_state_at_time(replay_time: float) -> void:
 				1.0
 			)
 		var current_sample: Dictionary = _ghost.apply_interpolated_samples(
+			_samples[_next_sample_index],
+			_samples[next_sample_index],
+			interpolation_weight
+		)
+		_apply_interpolated_moving_platform_states(
 			_samples[_next_sample_index],
 			_samples[next_sample_index],
 			interpolation_weight
@@ -304,6 +315,88 @@ func _find_sample_at_or_before_time(replay_time: float) -> int:
 		else:
 			high = middle
 	return maxi(low - 1, 0)
+
+
+func _prepare_moving_platform_replay(first_sample: Dictionary) -> void:
+	_moving_platforms_by_path.clear()
+	_reported_missing_platform_paths.clear()
+	if not first_sample.has("moving_platforms"):
+		return
+
+	for platform in get_tree().get_nodes_in_group("replay_tracked_platforms"):
+		var node_path := str(platform.get_path())
+		_moving_platforms_by_path[node_path] = platform
+		if platform.has_method("set_replay_controlled"):
+			platform.call("set_replay_controlled", true)
+
+
+func _apply_moving_platform_states(sample: Dictionary) -> void:
+	var states: Variant = sample.get("moving_platforms", [])
+	if not states is Array:
+		return
+
+	for state_value in states:
+		if state_value is Dictionary:
+			_apply_moving_platform_state(state_value)
+
+
+func _apply_interpolated_moving_platform_states(
+	first_sample: Dictionary,
+	second_sample: Dictionary,
+	weight: float
+) -> void:
+	var first_states: Variant = first_sample.get("moving_platforms", [])
+	var second_states: Variant = second_sample.get("moving_platforms", [])
+	if not first_states is Array:
+		return
+
+	var second_states_by_path: Dictionary = {}
+	if second_states is Array:
+		for state_value in second_states:
+			if state_value is Dictionary:
+				second_states_by_path[state_value.get("node_path", "")] = state_value
+
+	for state_value in first_states:
+		if not state_value is Dictionary:
+			continue
+
+		var state: Dictionary = state_value.duplicate(true)
+		var next_state: Variant = second_states_by_path.get(state.get("node_path", ""))
+		if next_state is Dictionary:
+			var first_position: Array = state["global_position"]
+			var second_position: Array = next_state["global_position"]
+			state["global_position"] = [
+				lerpf(float(first_position[0]), float(second_position[0]), weight),
+				lerpf(float(first_position[1]), float(second_position[1]), weight)
+			]
+			state["global_rotation"] = lerp_angle(
+				float(state["global_rotation"]),
+				float(next_state["global_rotation"]),
+				weight
+			)
+			if state.has("rotation_offset") and next_state.has("rotation_offset"):
+				state["rotation_offset"] = lerp_angle(
+					float(state["rotation_offset"]),
+					float(next_state["rotation_offset"]),
+					weight
+				)
+			if weight >= 0.5:
+				state["sprite_variant"] = next_state["sprite_variant"]
+
+		_apply_moving_platform_state(state)
+
+
+func _apply_moving_platform_state(state: Dictionary) -> void:
+	var node_path := str(state["node_path"])
+	var platform := _moving_platforms_by_path.get(node_path) as Node
+	if platform == null:
+		if not _reported_missing_platform_paths.has(node_path):
+			push_warning("Replay moving platform was not found: %s" % node_path)
+			_reported_missing_platform_paths[node_path] = true
+		return
+
+	if platform.has_method("apply_replay_state"):
+		platform.call("apply_replay_state", state)
 
 
 func _find_first_sound_after_time(replay_time: float) -> int:

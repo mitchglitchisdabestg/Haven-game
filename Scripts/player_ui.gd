@@ -233,7 +233,6 @@ func _find_finish_orb() -> Area2D:
 	if world == null:
 		return null
 
-	var legacy_end_orb: Area2D
 	for candidate in world.find_children("*", "Area2D", true, false):
 		var has_orb_type := false
 		for property in candidate.get_property_list():
@@ -244,13 +243,10 @@ func _find_finish_orb() -> Area2D:
 			continue
 
 		var orb := candidate as Area2D
-		match int(candidate.get("jump_orb_type")):
-			4:
-				return orb
-			3:
-				legacy_end_orb = orb
+		if int(candidate.get("jump_orb_type")) == 3:
+			return orb
 
-	return legacy_end_orb
+	return null
 
 func _update_position_placeholders() -> void:
 	if player_parent == null:
