@@ -184,7 +184,7 @@ theme_override_fonts/normal_font = ExtResource("3_omtrn")
 theme_override_font_sizes/normal_font_size = 30
 theme_override_font_sizes/bold_font_size = 35
 bbcode_enabled = true
-text = "You can press [b]ctrl[/b] to crouch.
+text = "You can press [b]S[/b] to crouch.
 You can also jump while crouching to do a charged jump.
 Try to get across this big gap with a charged jump."
 fit_content = true
@@ -532,12 +532,12 @@ text = ">>"
 fit_content = true
 autowrap_mode = 0
 
-[node name="RichTextLabel18" type="RichTextLabel" parent="." unique_id=195290705]
-offset_left = 4602.0
-offset_top = -1889.0
-offset_right = 4683.0
-offset_bottom = -1859.0
-rotation = -0.41015238
+[node name="RichTextLabel19" type="RichTextLabel" parent="." unique_id=1314894890]
+offset_left = 4695.9995
+offset_top = -1920.0
+offset_right = 4776.9995
+offset_bottom = -1890.0
+rotation = 0.23561946
 theme_override_fonts/normal_font = ExtResource("3_omtrn")
 theme_override_font_sizes/normal_font_size = 30
 theme_override_font_sizes/bold_font_size = 45
@@ -546,12 +546,12 @@ text = ">>>>>"
 fit_content = true
 autowrap_mode = 0
 
-[node name="RichTextLabel19" type="RichTextLabel" parent="." unique_id=1314894890]
-offset_left = 4695.9995
-offset_top = -1920.0
-offset_right = 4776.9995
-offset_bottom = -1890.0
-rotation = 0.23561946
+[node name="RichTextLabel18" type="RichTextLabel" parent="." unique_id=195290705]
+offset_left = 4602.0
+offset_top = -1889.0
+offset_right = 4683.0
+offset_bottom = -1859.0
+rotation = -0.41015238
 theme_override_fonts/normal_font = ExtResource("3_omtrn")
 theme_override_font_sizes/normal_font_size = 30
 theme_override_font_sizes/bold_font_size = 45
