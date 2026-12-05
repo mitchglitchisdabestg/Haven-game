@@ -39,6 +39,8 @@ horizontal_scroll_mode = 0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/Panel/MarginContainer/ContentScroll" unique_id=226859409]
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 theme_override_constants/separation = 8
 
 [node name="Title" type="Label" parent="CenterContainer/Panel/MarginContainer/ContentScroll/VBoxContainer" unique_id=1540699268]
@@ -109,14 +111,15 @@ text = "VFX"
 horizontal_alignment = 1
 
 [node name="VFXScroll" type="ScrollContainer" parent="CenterContainer/Panel/MarginContainer/ContentScroll/VBoxContainer" unique_id=218970805]
-custom_minimum_size = Vector2(0, 190)
+custom_minimum_size = Vector2(0, 136)
 layout_mode = 2
 horizontal_scroll_mode = 0
 
 [node name="VFXOptionGrid" type="GridContainer" parent="CenterContainer/Panel/MarginContainer/ContentScroll/VBoxContainer/VFXScroll" unique_id=755921686]
 layout_mode = 2
 size_flags_horizontal = 3
-columns = 2
+size_flags_vertical = 3
+columns = 3
 
 [node name="KeybindTitle" type="Label" parent="CenterContainer/Panel/MarginContainer/ContentScroll/VBoxContainer" unique_id=1894501137]
 layout_mode = 2
@@ -126,22 +129,28 @@ text = "Keybinds"
 horizontal_alignment = 1
 
 [node name="KeybindScroll" type="ScrollContainer" parent="CenterContainer/Panel/MarginContainer/ContentScroll/VBoxContainer" unique_id=223476486]
-custom_minimum_size = Vector2(0, 190)
+custom_minimum_size = Vector2(0, 250)
 layout_mode = 2
+size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
 [node name="KeybindList" type="VBoxContainer" parent="CenterContainer/Panel/MarginContainer/ContentScroll/VBoxContainer/KeybindScroll" unique_id=358575640]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 3
 theme_override_constants/separation = 4
+alignment = 1
 
 [node name="Status" type="Label" parent="CenterContainer/Panel/MarginContainer/ContentScroll/VBoxContainer" unique_id=613068703]
 layout_mode = 2
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="BackButton" type="Button" parent="CenterContainer/Panel/MarginContainer/ContentScroll/VBoxContainer" unique_id=1756089638]
+[node name="BackButton" type="Button" parent="CenterContainer/Panel/MarginContainer" unique_id=1756089638]
+z_index = 6
 layout_mode = 2
+size_flags_vertical = 8
+mouse_force_pass_scroll_events = false
 mouse_default_cursor_shape = 2
 theme_override_fonts/font = ExtResource("3_font")
 text = "Back"
@@ -151,4 +160,4 @@ text = "Back"
 [connection signal="value_changed" from="CenterContainer/Panel/MarginContainer/ContentScroll/VBoxContainer/SFXSlider" to="." method="_on_sfx_slider_value_changed"]
 [connection signal="toggled" from="CenterContainer/Panel/MarginContainer/ContentScroll/VBoxContainer/SFXPitchToggle" to="." method="_on_sfx_pitch_toggle_toggled"]
 [connection signal="toggled" from="CenterContainer/Panel/MarginContainer/ContentScroll/VBoxContainer/DebugUIToggle" to="." method="_on_debug_ui_toggle_toggled"]
-[connection signal="pressed" from="CenterContainer/Panel/MarginContainer/ContentScroll/VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="CenterContainer/Panel/MarginContainer/BackButton" to="." method="_on_back_button_pressed"]

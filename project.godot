@@ -8,6 +8,10 @@
 
 config_version=5
 
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
 [application]
 
 config/name="Zorb game haven"
@@ -16,7 +20,7 @@ config/features=PackedStringArray("4.7")
 boot_splash/bg_color=Color(0.4313402, 0.43134028, 0.43134007, 1)
 boot_splash/image="uid://1jeu741vtgmi"
 config/icon="uid://c7ap7nq2vp6ha"
-boot_splash/minimum_display_time=5000
+boot_splash/minimum_display_time=500
 
 [autoload]
 
